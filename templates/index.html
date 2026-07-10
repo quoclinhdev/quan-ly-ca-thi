@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý ca coi thi</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #eaf2fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* ===== CONTAINER — vuông, xanh dương ===== */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 40, 80, 0.10);
+            border: 1px solid #cfe0f0;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 0.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid #1a5a9c;
+        }
+
+        .header-left h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0a3a6b;
+            line-height: 1.2;
+        }
+
+        .header-left .sub {
+            font-size: 0.95rem;
+            color: #2c577a;
+            margin-top: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-badge {
+            background: #1a5a9c;
+            color: #fff;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            border: 1px solid #0e3f6e;
+            white-space: nowrap;
+        }
+
+        /* ===== FORM ===== */
+        .form-card {
+            background: #f2f8fe;
+            padding: 1.5rem 1.8rem;
+            margin: 1.5rem 0 1.8rem;
+            border: 1px solid #cfe0f0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.2rem;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1 1 140px;
+            min-width: 120px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #1a4a7a;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #b8d0e5;
+            font-size: 1rem;
+            font-weight: 500;
+            background: #ffffff;
+            color: #0a2a4a;
+            transition: all 0.2s ease;
+            appearance: auto;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1a5a9c;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(26, 90, 156, 0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #7a9abb;
+            font-weight: 400;
+        }
+
+        .btn-primary {
+            background: #1a5a9c;
+            color: #fff;
+            border: 2px solid #0e3f6e;
+            padding: 0.7rem 2.2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            letter-spacing: 0.2px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary:hover {
+            background: #0e3f6e;
+            border-color: #082d4f;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== TABLE ===== */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.8rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #d6e8f7;
+        }
+
+        .section-title h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0a3a6b;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title .count-badge {
+            background: #d6e8f7;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #0a3a6b;
+            border: 1px solid #b0cfe5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2px solid #cfe0f0;
+            background: #ffffff;
+            margin-bottom: 0.2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 680px;
+        }
+
+        th {
+            background: #e6f0fa;
+            text-align: left;
+            padding: 0.7rem 1rem;
+            font-weight: 600;
+            color: #0a3a6b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid #b8d0e5;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #e6edf5;
+            color: #0a2a4a;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f2f8fe;
+        }
+
+        /* Trạng thái đã chuyển tiền */
+        tr.paid-row td {
+            background: #ecf7ef;
+            color: #1a5a3a;
+        }
+        tr.paid-row .money-cell {
+            background: #c8e6d0;
+            border-color: #8fb8a0;
+            color: #0a4a2a;
+        }
+        tr.paid-row .paid-checkbox {
+            accent-color: #1a7a4a;
+        }
+
+        .money-cell {
+            font-weight: 600;
+            color: #1a5a9c;
+            background: #e6f0fa;
+            padding: 0.15rem 0.7rem;
+            display: inline-block;
+            font-size: 0.88rem;
+            border: 1px solid #b8d0e5;
+            white-space: nowrap;
+        }
+
+        .unit-badge {
+            background: #e6f0fa;
+            padding: 0.15rem 0.7rem;
+            border: 1px solid #b8d0e5;
+            font-size: 0.8rem;
+            color: #0a3a6b;
+            white-space: nowrap;
+        }
+
+        .text-muted {
+            color: #6a8aaa;
+            font-style: italic;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem !important;
+            color: #6a8aaa;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.6;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-icon {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.8rem;
+            transition: all 0.2s ease;
+            color: #4a7a9a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #b8d0e5;
+            background: #f2f8fe;
+            font-weight: 500;
+        }
+
+        .btn-icon:hover {
+            background: rgba(200, 50, 50, 0.08);
+            border-color: #c0392b;
+            color: #c0392b;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 2px solid #b8d0e5;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1a4a7a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(200, 50, 50, 0.04);
+            border-color: #c0392b;
+            color: #c0392b;
+        }
+
+        .btn-ghost-danger:hover {
+            background: rgba(200, 50, 50, 0.06);
+            border-color: #c0392b;
+            color: #c0392b;
+        }
+
+        /* Checkbox căn giữa */
+        .checkbox-cell {
+            text-align: center;
+            width: 50px;
+            min-width: 50px;
+        }
+        .paid-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #1a5a9c;
+            border: 2px solid #b8d0e5;
+        }
+
+        /* ===== SUMMARY ===== */
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2.5rem;
+            background: #e6f0fa;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1.8rem;
+            border: 2px solid #b8d0e5;
+            align-items: center;
+        }
+
+        .summary-item {
+            font-size: 0.95rem;
+            color: #0a3a6b;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .summary-item strong {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0a3a6b;
+            letter-spacing: -0.3px;
+        }
+
+        .summary-item .label {
+            font-weight: 500;
+            color: #1a4a7a;
+        }
+
+        .summary-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== UNIT BREAKDOWN ===== */
+        .unit-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            background: #f2f8fe;
+            padding: 0.8rem 1.5rem;
+            margin-top: 0.8rem;
+            border: 1px solid #cfe0f0;
+            align-items: center;
+        }
+
+        .unit-breakdown .unit-item {
+            font-size: 0.9rem;
+            color: #0a3a6b;
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .unit-breakdown .unit-item .unit-label {
+            font-weight: 500;
+            color: #1a4a7a;
+        }
+
+        .unit-breakdown .unit-item .unit-value {
+            font-weight: 700;
+            color: #0a3a6b;
+        }
+
+        .unit-breakdown .unit-divider {
+            color: #b8d0e5;
+            font-weight: 300;
+        }
+
+        /* ===== FOOTER NOTE ===== */
+        .footnote {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #4a7a9a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0;
+            border-top: 1px solid #d6e8f7;
+            padding-top: 1rem;
+        }
+
+        .footnote code {
+            background: #e6f0fa;
+            padding: 0.1rem 0.6rem;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: #0a3a6b;
+            border: 1px solid #b8d0e5;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .header-left h1 {
+                font-size: 1.6rem;
+            }
+
+            .form-card {
+                padding: 1.2rem 1rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .form-group {
+                flex: 1 1 auto;
+                width: 100%;
+                min-width: unset;
+            }
+
+            .btn-primary {
+                width: 100%;
+                justify-content: center;
+                padding: 0.7rem 1.2rem;
+            }
+
+            .summary {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+                padding: 1.2rem 1.2rem;
+            }
+
+            .summary-actions {
+                margin-left: 0;
+                justify-content: flex-start;
+            }
+
+            .header-badge {
+                font-size: 0.7rem;
+                padding: 0.25rem 0.9rem;
+            }
+
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+
+            th,
+            td {
+                padding: 0.5rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .money-cell {
+                font-size: 0.75rem;
+                padding: 0.1rem 0.5rem;
+            }
+            .checkbox-cell {
+                width: 36px;
+                min-width: 36px;
+            }
+            .paid-checkbox {
+                width: 18px;
+                height: 18px;
+            }
+
+            .unit-breakdown {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+                padding: 0.8rem 1rem;
+            }
+            .unit-breakdown .unit-divider {
+                display: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .container {
+                padding: 1rem 0.6rem;
+            }
+
+            .header-left h1 {
+                font-size: 1.3rem;
+            }
+
+            .header-left .sub {
+                font-size: 0.8rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        .table-wrap::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+
+        .table-wrap::-webkit-scrollbar-track {
+            background: #eaf2fa;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: #b0cfe5;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb:hover {
+            background: #8ab0d0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Quản lý ca coi thi</h1>
+                <div class="sub">
+                    <span>Chọn đơn vị · ngày · đơn giá · số ca</span>
+                </div>
+            </div>
+            <div class="header-badge">
+                Quản lý
+            </div>
+        </div>
+
+        <!-- ===== FORM ===== -->
+        <div class="form-card">
+            <form action="/add" method="post" class="form-row">
+                <div class="form-group">
+                    <label for="unit">Đơn vị</label>
+                    <select id="unit" name="unit" required>
+                        <option value="khảo thí">Khảo thí</option>
+                        <option value="tt tin học">TT Tin học</option>
+                        <option value="từ xa">Từ xa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Ngày</label>
+                    <input type="date" id="date" name="date" required value="{{ today }}" />
+                </div>
+                <div class="form-group">
+                    <label for="price">Đơn giá (₫ / ca)</label>
+                    <input type="number" id="price" name="price_per_session" min="0" step="1000" value="{{ ca_price|int }}" required />
+                </div>
+                <div class="form-group">
+                    <label for="sessions">Số ca</label>
+                    <input type="number" id="sessions" name="sessions" min="0" step="1" value="1" required />
+                </div>
+                <button type="submit" class="btn-primary">
+                    + Thêm / Cập nhật
+                </button>
+            </form>
+        </div>
+
+        <!-- ===== TABLE SECTION ===== -->
+        <div class="section-title">
+            <h2>Danh sách đã ghi</h2>
+            <span class="count-badge">{{ records|length }} bản ghi</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Ngày</th>
+                        <th>Đơn vị</th>
+                        <th>Số ca</th>
+                        <th>Đơn giá</th>
+                        <th>Số tiền</th>
+                        <th style="text-align:center;">Đã chuyển</th>
+                        <th style="text-align:center;">Xóa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if records %}
+                        {% for record in records %}
+                        <tr class="{% if record.paid %}paid-row{% endif %}" data-index="{{ loop.index0 }}">
+                            <td>{{ loop.index }}</td>
+                            <td>{{ record.date }}</td>
+                            <td><span class="unit-badge">{{ record.unit }}</span></td>
+                            <td>{{ record.sessions }}</td>
+                            <td>{{ record.price_per_session|int }}₫</td>
+                            <td><span class="money-cell">{{ record.money|int }}₫</span></td>
+                            <td class="checkbox-cell">
+                                <input type="checkbox" class="paid-checkbox"
+                                       data-index="{{ loop.index0 }}"
+                                       {% if record.paid %}checked{% endif %} />
+                            </td>
+                            <td style="text-align:center;">
+                                <form action="/delete/{{ loop.index0 }}" method="post" style="display:inline;">
+                                    <button type="submit" class="btn-icon">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                <span style="display:block; font-size:2rem; margin-bottom:0.5rem;">📭</span>
+                                Chưa có dữ liệu. Hãy thêm ngày và số ca ở trên.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== UNIT BREAKDOWN ===== -->
+        {% if records %}
+        <div class="unit-breakdown">
+            <span style="font-weight:600; color:#0a3a6b; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.3px;">Theo đơn vị</span>
+            {% set units = ['khảo thí', 'tt tin học', 'từ xa'] %}
+            {% for u in units %}
+                {% set total = records | selectattr('unit', 'equalto', u) | sum(attribute='money') %}
+                {% set count = records | selectattr('unit', 'equalto', u) | sum(attribute='sessions') %}
+                <span class="unit-divider">|</span>
+                <span class="unit-item">
+                    <span class="unit-label">{{ u }}:</span>
+                    <span class="unit-value">{{ count }} ca · {{ total|int }}₫</span>
+                </span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- ===== SUMMARY ===== -->
+        <div class="summary">
+            <div class="summary-item">
+                <span class="label">Tổng số ca</span>
+                <strong>{{ total_sessions }}</strong>
+            </div>
+            <div class="summary-item">
+                <span class="label">Tổng tiền</span>
+                <strong>{{ total_money|int }}₫</strong>
+            </div>
+            <div class="summary-item">
+                <span class="label">Đã chuyển</span>
+                <strong id="paid-count">{{ paid_count }}</strong>
+            </div>
+            <div class="summary-actions">
+                <form action="/clear" method="post" onsubmit="return confirm('Xoá toàn bộ dữ liệu?')" style="display:inline;">
+                    <button type="submit" class="btn-ghost btn-ghost-danger">
+                        Xóa tất cả
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== FOOTNOTE ===== -->
+        <div class="footnote">
+            <span>⚠️</span> Dữ liệu được lưu trong file <code>data.json</code> cùng thư mục.
+        </div>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT – Toggle trạng thái đã chuyển tiền ===== -->
+    <script>
+        (function() {
+            const checkboxes = document.querySelectorAll('.paid-checkbox');
+
+            checkboxes.forEach(function(checkbox) {
+                checkbox.addEventListener('change', function(e) {
+                    const index = this.getAttribute('data-index');
+                    const isChecked = this.checked;
+                    const row = this.closest('tr');
+
+                    if (isChecked) {
+                        row.classList.add('paid-row');
+                    } else {
+                        row.classList.remove('paid-row');
+                    }
+
+                    updatePaidCount();
+
+                    fetch('/toggle_paid/' + index, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ paid: isChecked })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status !== 'ok') {
+                            console.warn('Server error, rolling back');
+                            row.classList.toggle('paid-row', !isChecked);
+                            this.checked = !isChecked;
+                            updatePaidCount();
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Network error:', err);
+                        row.classList.toggle('paid-row', !isChecked);
+                        this.checked = !isChecked;
+                        updatePaidCount();
+                    });
+                });
+            });
+
+            function updatePaidCount() {
+                const checkedBoxes = document.querySelectorAll('.paid-checkbox:checked');
+                const paidSpan = document.getElementById('paid-count');
+                if (paidSpan) {
+                    paidSpan.textContent = checkedBoxes.length;
+                }
+            }
+
+            updatePaidCount();
+        })();
+    </script>
+
+</body>
+</html>

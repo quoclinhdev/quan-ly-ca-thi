@@ -1,0 +1,10 @@
+[
+  {
+    "date": "2026-07-10",
+    "unit": "từ xa",
+    "sessions": 1,
+    "price_per_session": 180000,
+    "money": 180000,
+    "paid": false
+  }
+]
